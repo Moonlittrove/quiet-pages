@@ -240,15 +240,32 @@
 
   document.body.appendChild(statusMessage);
 
-  if (!initData) {
-    statusMessage.textContent =
-      "Please open this Mini App through Telegram.";
-  } else {
+if (!initData) {
+  fetch("https://script.google.com/macros/s/AKfycbwVutypLIm7IMbVSiDMPmM300sN7S2iZRa5R9iCZcegVJiHk1rJEC3uEz1qocKUnIGg8Q/exec", {
+    method: "POST",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify({
+      initData: ""
+    })
+  })
+    .then(response => response.json())
+    .then(result => {
+      statusMessage.textContent =
+        result.message || "Backend responded.";
+    })
+    .catch(error => {
+      statusMessage.textContent =
+        "Connection failed. Check browser console.";
+      console.error(error);
+    });
+} else {
 fetch("https://script.google.com/macros/s/AKfycbwVutypLIm7IMbVSiDMPmM300sN7S2iZRa5R9iCZcegVJiHk1rJEC3uEz1qocKUnIGg8Q/exec", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+     headers: {
+  "Content-Type": "text/plain;charset=utf-8"
+},
       body: JSON.stringify({
         initData: initData
       })
